@@ -3,6 +3,7 @@
 Run from the project root:
     python src/download_prices.py
 """
+from datetime import date
 from pathlib import Path
 
 import yfinance as yf
@@ -13,7 +14,7 @@ TICKERS = [
 ]
 START = "2019-01-01"
 END = "2025-01-01"  # exclusive: last day included is 31 Dec 2024
-OUTPUT_DIR = Path("data/raw/prices")
+OUTPUT_DIR = Path("data/raw/prices") / f"ingest_date={date.today().isoformat()}"
 
 
 def download_all(tickers, start, end):
